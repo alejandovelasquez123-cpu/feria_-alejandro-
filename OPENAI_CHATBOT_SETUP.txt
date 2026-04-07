@@ -1,0 +1,11 @@
+Chatbot con IA
+
+1. Abre una terminal en la carpeta del proyecto.
+2. Define tu clave de OpenAI en PowerShell:
+   $env:OPENAI_API_KEY="tu_clave_aqui"
+3. Inicia el servidor:
+   npm start
+4. Abre el chat en:
+   http://localhost:3000/chatbot/index.html
+
+Si no configuras la clave, el chatbot sigue funcionando en modo local.

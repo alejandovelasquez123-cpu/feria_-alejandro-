@@ -6,17 +6,6 @@
   <title>Feria Digital Agropecuaria</title>
   <link rel="stylesheet" href="estilos.css" />
 
-  <div class="container">
-  <h2>Iniciar sesion</h2>
-  <p class="auth-copy">Ingresa tus datos para acceder al contenido.</p>
-  <input type="email" id="email" placeholder="Correo">
-  <input type="password" id="password" placeholder="Contraseña">
-
-  <div class="buttons">
-    <button id="btnRegister">Registrarse</button>
-    <button id="btnLogin">Iniciar Sesión</button>
-  </div>
-</div>
 
   <script type="module">
 
@@ -47,12 +36,26 @@ const analytics = getAnalytics(app);
 const auth = getAuth(app);
 
 document.addEventListener("DOMContentLoaded", function () {
+  const firebaseStatus = document.getElementById("firebaseStatus");
+
+  function setFirebaseStatus(message, state = "info") {
+    if (!firebaseStatus) {
+      return;
+    }
+
+    firebaseStatus.textContent = message;
+    firebaseStatus.dataset.state = state;
+  }
+
+  setFirebaseStatus("Comprobando conexión con Firebase...", "info");
 
   onAuthStateChanged(auth, (user) => {
     if (user) {
       document.documentElement.classList.add("logged-in");
+      setFirebaseStatus("Firebase conectado. Sesión activa.", "success");
     } else {
       document.documentElement.classList.remove("logged-in");
+      setFirebaseStatus("Firebase conectado. Puedes iniciar sesión o registrarte.", "success");
     }
   });
 
@@ -67,9 +70,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         sendEmailVerification(user).catch(() => {});
         document.documentElement.classList.add("logged-in");
+        setFirebaseStatus("Cuenta creada con Firebase. Revisa tu correo si aplica verificación.", "success");
         alert(" Cuenta creada. Ya puedes ingresar.");
       })
       .catch((error) => {
+        setFirebaseStatus(`Error en Firebase: ${error.message}`, "error");
         alert(error.message);
       });
   });
@@ -82,9 +87,11 @@ document.addEventListener("DOMContentLoaded", function () {
     signInWithEmailAndPassword(auth, email, password)
       .then(() => {
         document.documentElement.classList.add("logged-in");
+        setFirebaseStatus("Inicio de sesión exitoso. Firebase respondió correctamente.", "success");
         alert(" Bienvenido a la Feria Digital");
       })
       .catch((error) => {
+        setFirebaseStatus(`Error en Firebase: ${error.message}`, "error");
         alert(error.message);
       });
   });
@@ -96,9 +103,11 @@ document.addEventListener("DOMContentLoaded", function () {
       signOut(auth)
         .then(() => {
           document.documentElement.classList.remove("logged-in");
+          setFirebaseStatus("Sesión cerrada. Firebase sigue disponible.", "info");
           alert(" Sesion cerrada");
         })
         .catch((error) => {
+          setFirebaseStatus(`Error en Firebase: ${error.message}`, "error");
           alert(error.message);
         });
     });
@@ -110,6 +119,20 @@ document.addEventListener("DOMContentLoaded", function () {
 </head>
 
 <body>
+
+<div class="container">
+  <h2>Iniciar sesion</h2>
+  <p class="auth-copy">Ingresa tus datos para acceder al contenido.</p>
+  <input type="email" id="email" placeholder="Correo">
+  <input type="password" id="password" placeholder="Contraseña">
+
+  <div class="buttons">
+    <button id="btnRegister" type="button">Registrarse</button>
+    <button id="btnLogin" type="button">Iniciar Sesión</button>
+  </div>
+
+  <p id="firebaseStatus" class="firebase-status" data-state="info">Comprobando conexión con Firebase...</p>
+</div>
 
 <!-- ENCABEZADO DEL SITIO -->
 
@@ -129,6 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <li><a href="#vista-historias">Historias</a></li>
           <li><a href="#vista-inscripcion">Inscripción</a></li>
           <li><a href="#vista-contacto">Contacto</a></li>
+          <li><a href="chatbot/index.html">Chat IA</a></li>
         </ul>
       </nav>
       <button id="btnLogout" class="btn-logout" type="button">Cerrar sesion</button>

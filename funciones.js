@@ -72,6 +72,7 @@ formulario.addEventListener("submit", function(event){
 
 event.preventDefault();
 
+let nombre = document.getElementById("nombre").value.trim();
 let edad = document.getElementById("edad").value;
 let contacto = document.getElementById("contacto").value;
 let mensaje = document.getElementById("mensaje");
@@ -93,6 +94,12 @@ return;
 // Mensaje de éxito
 mensaje.textContent="Inscripción realizada correctamente";
 mensaje.style.color="green";
+
+try {
+localStorage.setItem("feria-user-name-v1", nombre);
+} catch (error) {
+// Local storage puede no estar disponible en todos los navegadores.
+}
 
 });
 

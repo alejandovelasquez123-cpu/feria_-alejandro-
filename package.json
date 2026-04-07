@@ -1,0 +1,12 @@
+{
+  "name": "feria-digital-agropecuaria",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sitio web de la Feria Digital Agropecuaria con chatbot conectado a OpenAI.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "firebase": "^12.11.0"
+  }
+}
